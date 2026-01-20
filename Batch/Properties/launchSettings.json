@@ -1,0 +1,12 @@
+{
+  "profiles": {
+    "Batch": {
+      "commandName": "Project",
+      "commandLineArgs": "2 dummy dummy"
+    },
+    "test": {
+      "commandName": "Project",
+      "commandLineArgs": "1\r\n202512\r\n202601"
+    }
+  }
+}
