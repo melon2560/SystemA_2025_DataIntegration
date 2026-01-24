@@ -57,6 +57,16 @@ namespace Management
                 BindGrid(rows);
                 btnRefresh.Enabled = true;
 
+                // データ件数に応じたメッセージ表示
+                if (rows.Count == 0)
+                {
+                    MessageBox.Show("該当するデータが見つかりませんでした。");
+                }
+                else
+                {
+                    MessageBox.Show($"検索が完了しました。({rows.Count}件)");
+                }
+
             }
             catch (Exception ex)
             {
@@ -159,13 +169,23 @@ namespace Management
 
         private void BindGrid(List<LogRow> rows)
         {
-            dgvTransmission.DataSource = null;
-            dgvTransmission.DataSource = rows;
+            dgvTransmission.Rows.Clear();
+
+            foreach (var r in rows)
+            {
+                dgvTransmission.Rows.Add(
+                    r.ProcDateTime,
+                    r.Category,
+                    r.FileName,
+                    r.Status,
+                    r.Message
+                );
+            }
         }
 
         private void btnRefresh_Click(object sender, EventArgs e)
         {
-            RefreshLogGrid();
+            btnSearch_Click(sender, e);
         }
 
         private void RefreshLogGrid()
@@ -206,9 +226,9 @@ namespace Management
         private List<LogRow> GetLogs(TransmissionSearchCondition cond)
         {
             // 本番
-            return GetLogsFromDb(cond);
+            // return GetLogsFromDb(cond);
 
-            // return GetLogsDummy(cond);
+            return GetLogsDummy(cond);
         }
 
         private class TransmissionSearchCondition

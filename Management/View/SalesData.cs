@@ -110,7 +110,15 @@ namespace Management
                 btnSend.Enabled = true;
                 btnRefresh.Enabled = true;
 
-                MessageBox.Show("検索が完了しました。");
+                // データ件数に応じたメッセージ表示
+                if (rows.Count == 0)
+                {
+                    MessageBox.Show("該当するデータが見つかりませんでした。");
+                }
+                else
+                {
+                    MessageBox.Show($"検索が完了しました。({rows.Count}件)");
+                }
             }
             catch (Exception ex)
             {

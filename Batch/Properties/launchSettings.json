@@ -2,11 +2,15 @@
   "profiles": {
     "Batch": {
       "commandName": "Project",
-      "commandLineArgs": "2 dummy dummy"
+      "commandLineArgs": "2"
     },
-    "test": {
+    "受信": {
       "commandName": "Project",
-      "commandLineArgs": "1\r\n202512\r\n202601"
+      "commandLineArgs": "2"
+    },
+    "送信": {
+      "commandName": "Project",
+      "commandLineArgs": "1\r\n202601\r\n202601"
     }
   }
 }

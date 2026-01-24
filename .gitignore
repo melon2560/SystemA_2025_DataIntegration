@@ -361,3 +361,8 @@ MigrationBackup/
 
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
+
+# Custom: Test projects and assignment folder
+TestBinaryReader/
+TestBinaryWriter/
+最終課題/
